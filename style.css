@@ -1,0 +1,247 @@
+body {
+  font-family: Arial, sans-serif;
+  background: url("BackgroundLogin.png") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0); 
+  backdrop-filter: blur(9px); 
+  padding: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.profile-picture {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 20px;
+}
+
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: #000094;
+}
+.h1 {
+  color: #000094;
+}
+.logosize{
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  margin: none;
+}
+
+label {
+  display: block;
+  margin: 10px 0 5px;
+  text-align: left;
+  font-size: 1rem;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: box-shadow 0.3s ease; 
+}
+input:hover {
+  width: 80%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  box-shadow: 0 8px 8px rgba(90, 82, 176, 0.829); 
+}
+
+button {
+  width: 80%;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-button {
+  background-color: #7979d8;
+  color: white;
+  border: none;
+}
+
+.signup-button {
+  background-color: #000094;
+  color: white;
+  border: none;
+}
+
+button:hover {
+  opacity: 0.9;
+  background-color: #5c5c5c;
+
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: rgba(255, 255, 255, 0.85); 
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px); 
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 350px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  color: red;
+  cursor: pointer;
+}
+
+.popup-content h2 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.popup-content label {
+  font-size: 0.85rem;
+  display: block;
+  margin: 8px 0 4px;
+  text-align: left;
+}
+
+.popup-content input {
+  width: 90%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.popup-content button {
+  width: 90%;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 8px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+}
+
+.popup-content button:hover {
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.95);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+  }
+
+  input, button {
+    width: 100%;
+  }
+
+  .profile-picture {
+    width: 80px;
+    height: 80px;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+}
+
+/* === Shared popup (confirmation modal) === */
+.popup-overlay {
+  display: none;               /* shown via JS as flex */
+  position: fixed;
+  inset: 0;                    /* top:0; right:0; bottom:0; left:0 */
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-box {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  padding: 24px;
+  border-radius: 12px;
+  width: min(90%, 360px);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  animation: popupFade .25s ease;
+}
+
+.popup-box h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.popup-box .actions {
+  margin-top: 10px;
+}
+
+.popup-box .actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #4CAF50;
+  color: #fff;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}

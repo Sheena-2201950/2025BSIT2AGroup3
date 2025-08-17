@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <img src="LOGO.png" alt="Profile Picture" class="logosize">
+    <h1>Create a New Account</h1>
+    <form id="signup-form">
+      <label for="new-name" class="h1">Full Name</label>
+      <input type="text" id="new-name" placeholder="Enter your full name" required>
+
+      <label for="new-employee-id"class="h1">Employee ID</label>
+      <input type="text" id="new-employee-id" placeholder="Enter your employee ID" required>
+
+      <label for="new-address" class="h1">Address</label>
+      <input type="text" id="new-address" placeholder="Enter your address" required>
+
+      <label for="new-password" class="h1">Password</label>
+      <input type="password" id="new-password" placeholder="Enter your password" required>
+
+      <button type="submit" class="login-button">Create Account</button>
+    </form>
+    <button type="button" class="signup-button" onclick="window.location.href='login.html'">Back to Login</button>
+  </div>
+
+  <!-- Confirmation Popup -->
+  <div id="popup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <div class="popup-box">
+      <h2 id="popup-title">Sign Up Form Submitted!</h2>
+      <div class="actions">
+        <button id="ok-btn" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const popup = document.getElementById('popup');
+    const okBtn = document.getElementById('ok-btn');
+
+    function showPopup(message) {
+      document.getElementById('popup-title').textContent = message;
+      popup.style.display = 'flex';
+      document.body.style.overflow = 'hidden'; // prevent background scroll
+    }
+
+    function closePopup() {
+      popup.style.display = 'none';
+      document.body.style.overflow = '';
+      window.location.href = 'login.html'; // go back to login after sign up
+    }
+
+    okBtn.addEventListener('click', closePopup);
+    popup.addEventListener('click', (e) => { if (e.target === popup) closePopup(); });
+
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      showPopup('Sign Up Form Submitted! Will redirect you back to Log In');
+    });
+  </script>
+</body>
+</html>
